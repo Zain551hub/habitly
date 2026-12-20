@@ -24,18 +24,21 @@
         <!-- Summary Stats -->
         <section class="stats-section">
             <h2>Your Progress</h2>
+
             <div class="stats-container">
                 <div class="stat-card">
                     <h3>Done Today</h3>
                     <p id="doneCount">0/0</p>
                 </div>
+
                 <div class="stat-card">
-                    <h3>Best Streak</h3>
-                    <p id="bestStreak" title="Coming in Week 3">—</p>
+                    <h3>Best Streak 🏆</h3>
+                    <p id="bestStreak">0 days</p>
                 </div>
+
                 <div class="stat-card">
-                    <h3>This Week</h3>
-                    <p id="weekProgress" title="Coming in Week 3">—</p>
+                    <h3>Weekly Completion</h3>
+                    <p id="weekProgress">0%</p>
                 </div>
             </div>
         </section>
@@ -43,6 +46,7 @@
         <!-- Add Habit -->
         <section class="add-habit-section">
             <h2>Add New Habit</h2>
+
             <form id="habitForm" novalidate>
                 <input
                     type="text"
@@ -51,22 +55,40 @@
                     maxlength="50"
                     autocomplete="off"
                 >
+
                 <div class="emoji-picker">
                     <p>Select Emoji:</p>
+
                     <button type="button" class="emoji-btn selected" data-emoji="💧">💧</button>
                     <button type="button" class="emoji-btn" data-emoji="📚">📚</button>
                     <button type="button" class="emoji-btn" data-emoji="🤸‍♀️">🤸‍♀️</button>
                     <button type="button" class="emoji-btn" data-emoji="🧘‍♂️">🧘‍♂️</button>
                     <button type="button" class="emoji-btn" data-emoji="💻">💻</button>
                 </div>
+
                 <button type="submit" id="addHabitBtn">+ Add Habit</button>
+
                 <p id="message" aria-live="polite"></p>
             </form>
+        </section>
+
+        <!-- Weekly Chart -->
+        <section class="chart-section">
+            <h2>Weekly Activity 📊</h2>
+            <div id="weeklyChart" class="weekly-chart"></div>
         </section>
 
         <!-- Habit Cards -->
         <section class="habits-section">
             <h2>My Habits</h2>
+
+            <!-- Filters -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="done">Done Today</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+            </div>
+
             <div id="habitGrid" class="habit-grid"></div>
         </section>
 
