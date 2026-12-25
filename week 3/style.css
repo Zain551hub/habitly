@@ -1,0 +1,363 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+/* Main */
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h2 {
+    color: #172554;
+    margin-bottom: 18px;
+}
+
+/* Daily Quote */
+.quote-section {
+    background: #dbeafe;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.quote-section p {
+    color: #1e40af;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* Summary Stats */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+    color: #475569;
+    font-size: 16px;
+}
+
+.stat-card p {
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Add Habit */
+.add-habit-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+#habitInput {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+#habitInput:focus {
+    border-color: #2563eb;
+}
+
+/* Emoji Picker */
+.emoji-picker {
+    margin-bottom: 18px;
+}
+
+.emoji-picker p {
+    margin-bottom: 10px;
+}
+
+.emoji-btn {
+    background: #eff6ff;
+    border: 2px solid transparent;
+    padding: 9px;
+    font-size: 21px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 7px;
+    margin-bottom: 7px;
+}
+
+.emoji-btn.selected {
+    border-color: #2563eb;
+    background: #dbeafe;
+}
+
+/* Buttons */
+#addHabitBtn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#addHabitBtn:hover {
+    background: #1d4ed8;
+}
+
+/* Message */
+#message {
+    margin-top: 12px;
+    font-size: 14px;
+    min-height: 21px;
+}
+
+#message.success {
+    color: #16a34a;
+}
+
+#message.error {
+    color: #dc2626;
+}
+
+/* Weekly Chart */
+.chart-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.weekly-chart {
+    height: 220px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 15px 5px 0;
+}
+
+.chart-day {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-wrapper {
+    height: 155px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.chart-bar {
+    width: 65%;
+    max-width: 45px;
+    min-height: 3px;
+    background: #14b8a6;
+    border-radius: 7px 7px 0 0;
+    transition: height 0.3s;
+}
+
+.chart-value {
+    font-size: 12px;
+    color: #475569;
+    font-weight: bold;
+}
+
+.chart-label {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Filters */
+.filter-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    padding: 9px 17px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #334155;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+/* Habit Grid */
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Habit Card */
+.habit-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.habit-card h3 {
+    color: #172554;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.habit-card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.streak {
+    display: inline-block;
+    background: #fff7ed;
+    color: #ea580c;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.complete-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-right: 7px;
+}
+
+.complete-btn.completed {
+    background: #16a34a;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+/* Empty State */
+.empty-state {
+    background: white;
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 12px;
+    color: #64748b;
+    grid-column: 1 / -1;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.empty-state h3 {
+    color: #172554;
+    margin-bottom: 6px;
+}
+
+/* Footer */
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .add-habit-section {
+        padding: 18px;
+    }
+
+    .chart-label {
+        font-size: 10px;
+    }
+}
