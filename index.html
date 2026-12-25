@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f6fb">
+    <title>Habitly - Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>🌱 Habitly</h1>
+                <p id="currentDate">Loading date...</p>
+            </div>
+
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+                title="Toggle theme"
+            >
+                🌙 Dark Mode
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="quote-section">
+            <h2>Daily Motivation ✨</h2>
+            <p id="dailyQuote">Loading...</p>
+        </section>
+
+        <section class="stats-section">
+            <h2>Your Progress</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Done Today</h3>
+                    <p id="doneCount">0/0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Best Streak 🏆</h3>
+                    <p id="bestStreak">0 days</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Weekly Completion</h3>
+                    <p id="weekProgress">0%</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="add-habit-section">
+            <h2>Add New Habit</h2>
+
+            <form id="habitForm" novalidate>
+                <input
+                    type="text"
+                    id="habitInput"
+                    placeholder="Enter your habit..."
+                    maxlength="50"
+                    autocomplete="off"
+                    aria-label="Enter a new habit"
+                >
+
+                <div class="emoji-picker">
+                    <p>Select Emoji:</p>
+
+                    <button type="button" class="emoji-btn selected" data-emoji="💧" aria-label="Water emoji">💧</button>
+                    <button type="button" class="emoji-btn" data-emoji="📚" aria-label="Books emoji">📚</button>
+                    <button type="button" class="emoji-btn" data-emoji="🤸‍♀️" aria-label="Exercise emoji">🤸‍♀️</button>
+                    <button type="button" class="emoji-btn" data-emoji="🧘‍♂️" aria-label="Meditation emoji">🧘‍♂️</button>
+                    <button type="button" class="emoji-btn" data-emoji="💻" aria-label="Computer emoji">💻</button>
+                </div>
+
+                <button type="submit" id="addHabitBtn">+ Add Habit</button>
+
+                <p id="message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="chart-section">
+            <h2>Weekly Activity 📊</h2>
+            <div id="weeklyChart" class="weekly-chart"></div>
+        </section>
+
+        <section class="habits-section">
+            <h2>My Habits</h2>
+
+            <div class="filter-container">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="done">Done Today</button>
+                <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+            </div>
+
+            <div id="habitGrid" class="habit-grid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Built with the CodGen Frontend Internship | codgen.in</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

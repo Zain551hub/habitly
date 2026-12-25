@@ -1,0 +1,690 @@
+/* =====================================
+   1. CSS VARIABLES - LIGHT THEME
+===================================== */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --header: #172554;
+    --text: #1e293b;
+    --heading: #172554;
+    --muted: #64748b;
+    --secondary: #475569;
+    --border: #cbd5e1;
+    --input-bg: #ffffff;
+    --quote-bg: #dbeafe;
+    --quote-text: #1e40af;
+    --accent: #14b8a6;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --emoji-bg: #eff6ff;
+    --emoji-selected: #dbeafe;
+    --streak-bg: #fff7ed;
+    --streak-text: #c2410c;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* =====================================
+   2. DARK THEME
+===================================== */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #0b1220;
+    --card: #14213a;
+    --header: #080f1e;
+    --text: #e2e8f0;
+    --heading: #f1f5f9;
+    --muted: #aab8ca;
+    --secondary: #cbd5e1;
+    --border: #40516b;
+    --input-bg: #0b1220;
+    --quote-bg: #1c3150;
+    --quote-text: #bfdbfe;
+    --accent: #14b8a6;
+    --primary: #2563eb;
+    --primary-hover: #3b82f6;
+    --success: #22c55e;
+    --danger: #fca5a5;
+    --danger-bg: #492a35;
+    --emoji-bg: #243653;
+    --emoji-selected: #294a69;
+    --streak-bg: #493522;
+    --streak-text: #fdba74;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================
+   3. GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+section,
+.stat-card,
+.habit-card,
+.add-habit-section,
+.chart-section,
+.quote-section,
+.empty-state {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* =====================================
+   4. HEADER
+===================================== */
+
+header {
+    background: var(--header);
+    color: #ffffff;
+    padding: 22px 5%;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.theme-toggle {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172554;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.theme-toggle:hover {
+    background: #e2e8f0;
+}
+
+/* =====================================
+   5. MAIN
+===================================== */
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h2 {
+    color: var(--heading);
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   6. DAILY QUOTE
+===================================== */
+
+.quote-section {
+    background: var(--quote-bg);
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.quote-section p {
+    color: var(--quote-text);
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* =====================================
+   7. SUMMARY STATS
+===================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+.stat-card p {
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* =====================================
+   8. ADD HABIT
+===================================== */
+
+.add-habit-section {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+#habitInput {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    background: var(--input-bg);
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+#habitInput::placeholder {
+    color: var(--muted);
+}
+
+/* =====================================
+   9. EMOJI PICKER
+===================================== */
+
+.emoji-picker {
+    margin-bottom: 18px;
+}
+
+.emoji-picker p {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.emoji-btn {
+    background: var(--emoji-bg);
+    border: 2px solid transparent;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 21px;
+    border-radius: 8px;
+    margin-right: 7px;
+    margin-bottom: 7px;
+}
+
+.emoji-btn.selected {
+    border-color: var(--accent);
+    background: var(--emoji-selected);
+}
+
+/* =====================================
+   10. BUTTONS
+===================================== */
+
+#addHabitBtn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#addHabitBtn:hover {
+    background: var(--primary-hover);
+}
+
+/* =====================================
+   11. MESSAGE
+===================================== */
+
+#message {
+    margin-top: 12px;
+    font-size: 14px;
+    min-height: 21px;
+}
+
+#message.success {
+    color: var(--success);
+}
+
+#message.error {
+    color: var(--danger);
+}
+
+/* =====================================
+   12. WEEKLY CHART
+===================================== */
+
+.chart-section {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.weekly-chart {
+    height: 220px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5px 0;
+}
+
+.chart-day {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-wrapper {
+    height: 155px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.chart-bar {
+    width: 65%;
+    max-width: 45px;
+    min-height: 3px;
+    background: var(--accent);
+    border-radius: 7px 7px 0 0;
+
+    transform: scaleY(0);
+    transform-origin: bottom;
+
+    animation: growBar 0.7s ease forwards;
+}
+
+.chart-value {
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.chart-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =====================================
+   13. FILTERS
+===================================== */
+
+.filter-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    min-height: 44px;
+    padding: 9px 17px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+/* =====================================
+   14. HABIT GRID
+===================================== */
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.habit-card {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    animation: fadeIn 0.5s ease both;
+}
+
+.habit-card h3 {
+    color: var(--heading);
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.habit-card p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   15. STREAK
+===================================== */
+
+.streak {
+    display: inline-block;
+    background: var(--streak-bg);
+    color: var(--streak-text);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.streak.bump {
+    animation: streakBump 0.45s ease;
+}
+
+/* =====================================
+   16. COMPLETE & DELETE BUTTONS
+===================================== */
+
+.complete-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    margin-right: 7px;
+}
+
+.complete-btn.completed {
+    background: var(--success);
+}
+
+.complete-btn.pop {
+    animation: buttonPop 0.35s ease;
+}
+
+.delete-btn {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: none;
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: 7px;
+}
+
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+/* =====================================
+   17. EMPTY STATE
+===================================== */
+
+.empty-state {
+    background: var(--card);
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 12px;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    box-shadow: var(--shadow);
+}
+
+.empty-state h3 {
+    color: var(--heading);
+    margin-bottom: 6px;
+}
+
+/* =====================================
+   18. FOOTER
+===================================== */
+
+footer {
+    background: var(--header);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* =====================================
+   19. ANIMATIONS
+===================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes growBar {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes streakBump {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* =====================================
+   20. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   21. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 4%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .header-content {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .add-habit-section,
+    .chart-section {
+        padding: 18px;
+    }
+
+    .quote-section {
+        padding: 18px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .chart-label,
+    .chart-value {
+        font-size: 10px;
+    }
+
+    .bar-wrapper {
+        height: 135px;
+    }
+
+    .complete-btn,
+    .delete-btn {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    main {
+        width: 94%;
+    }
+
+    .header-content {
+        align-items: flex-start;
+    }
+
+    .theme-toggle {
+        font-size: 12px;
+    }
+
+    .filter-container {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    .habit-card {
+        padding: 16px;
+    }
+
+    .weekly-chart {
+        gap: 3px;
+    }
+}
